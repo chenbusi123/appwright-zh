@@ -25,7 +25,7 @@ struct KeyScreen: View {
             Section {
                 Link(destination: spec.keysURL) { Label("Get a \(spec.titleNoun)", systemImage: "arrow.up.right.square") }
             } footer: {
-                Text(spec.footer)
+                Text(LocalizedStringKey(spec.footer))
             }
         }
         .settingsAccessibilityLayout()
@@ -36,14 +36,15 @@ struct KeyScreen: View {
         .confirmationDialog("Remove \(spec.titleNoun)", isPresented: $isConfirmingRemove, titleVisibility: .visible) {
             Button("Remove \(spec.titleNoun)", role: .destructive) { Task { await backing.remove() } }
         } message: {
-            Text(spec.removeMessage)
+            Text(LocalizedStringKey(spec.removeMessage))
         }
     }
 
     private var keySection: some View {
         Section {
             if backing.hasKey { savedKeyRow }
-            SecureField(spec.fieldLabel, text: $draft, prompt: Text(rules.prompt))
+            SecureField(LocalizedStringKey(spec.fieldLabel), text: $draft,
+                        prompt: Text(LocalizedStringKey(rules.prompt)))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)

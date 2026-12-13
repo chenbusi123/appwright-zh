@@ -79,6 +79,10 @@ targets:
       - path: Resources/E2E/Packages
         type: folder
         buildPhase: resources
+      - path: Resources/zh-Hans.lproj/Localizable.strings
+        buildPhase: resources
+      - path: Resources/zh-Hans.lproj/InfoPlist.strings
+        buildPhase: resources
       - Resources/Assets.xcassets
     dependencies:
       - package: EditRunKit
@@ -225,6 +229,8 @@ targets:
     platform: iOS
     sources:
       - path: ../vendor/LiveContainer/LiveProcess
+      - path: LiveProcess/Resources/zh-Hans.lproj/InfoPlist.strings
+        buildPhase: resources
     dependencies:
       - target: LiveContainerShared
         embed: false
@@ -293,6 +299,8 @@ targets:
       - OnDeviceSwiftActivity/Sources
       - Shared
       - ActivityUI
+      - path: Resources/zh-Hans.lproj/Localizable.strings
+        buildPhase: resources
     dependencies:
       - package: EditRunKit
         product: AgentActivityModel

@@ -66,7 +66,8 @@ struct AgentReviewSection: View {
     }
 
     /// The header's secondary action: compact beside the title, full width and regular size at accessibility sizes.
-    private func headerButton(_ title: String, systemImage: String? = nil, action: @escaping () -> Void) -> some View {
+    private func headerButton(_ title: LocalizedStringKey, systemImage: String? = nil,
+                              action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Group {
                 if let systemImage { Label(title, systemImage: systemImage).labelStyle(.titleAndIcon) } else { Text(title) }

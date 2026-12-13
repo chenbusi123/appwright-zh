@@ -25,7 +25,7 @@ struct WelcomeSheet: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         let action = WelcomeFlow.SDKStepAction(sdk.phase)
-                        Button(action.title, action: flow.leaveSDKStep)
+                        Button(LocalizedStringKey(action.title), action: flow.leaveSDKStep)
                             .fontWeight(action == .continue ? .semibold : .regular)
                     }
                 }
@@ -47,10 +47,12 @@ struct AgentStepToolbar: ToolbarContent {
     var body: some ToolbarContent {
         switch AgentKeySetupState(settings: settings, chatProvider: chatProvider).action {
         case .notNow:
-            ToolbarItem(placement: .topBarTrailing) { Button(WelcomeFlow.AgentStepAction.notNow.title, action: action) }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(LocalizedStringKey(WelcomeFlow.AgentStepAction.notNow.title), action: action)
+            }
         case .done:
             ToolbarItem(placement: .confirmationAction) {
-                Button(WelcomeFlow.AgentStepAction.done.title, action: action).fontWeight(.semibold)
+                Button(LocalizedStringKey(WelcomeFlow.AgentStepAction.done.title), action: action).fontWeight(.semibold)
             }
         }
     }
@@ -109,7 +111,7 @@ struct WelcomeIntroView: View {
 private struct WelcomeFeatureRow: View {
     let symbol: String
     let tint: Color
-    let text: String
+    let text: LocalizedStringKey
 
     @ScaledMetric(relativeTo: .title) private var column = 40
     @Environment(\.dynamicTypeSize) private var typeSize

@@ -168,7 +168,7 @@ private struct PhaseTimingRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text(phase.shortTitle).frame(width: 72, alignment: .leading)
+            Text(LocalizedStringKey(phase.shortTitle)).frame(width: 72, alignment: .leading)
             GeometryReader { geo in
                 Capsule().fill(.fill.tertiary)
                     .overlay(alignment: .leading) {

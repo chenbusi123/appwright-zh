@@ -115,7 +115,7 @@ struct AddToHomeScreenSheet: View {
     }
 
     /// Number badge beside the text; at accessibility sizes the badge sits above it so the text keeps the full width.
-    private func step<Actions: View>(_ number: Int, title: String, detail: String,
+    private func step<Actions: View>(_ number: Int, title: LocalizedStringKey, detail: LocalizedStringKey,
                                      @ViewBuilder actions: () -> Actions) -> some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
@@ -138,7 +138,7 @@ struct AddToHomeScreenSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Step \(number): \(title)")
+        .accessibilityLabel(Text("Step \(number): ") + Text(title))
     }
 
     // MARK: Copy link
@@ -153,7 +153,11 @@ struct AddToHomeScreenSheet: View {
                 UIPasteboard.general.string = runLink.absoluteString
                 didCopyLink = true
             } label: {
-                Label(didCopyLink ? "Copied" : "Copy Link", systemImage: didCopyLink ? "checkmark" : "link")
+                if didCopyLink {
+                    Label("Copied", systemImage: "checkmark")
+                } else {
+                    Label("Copy Link", systemImage: "link")
+                }
             }
             .buttonStyle(.borderless)
             .controlSize(.small)
@@ -169,14 +173,16 @@ struct AddToHomeScreenSheet: View {
         do {
             iconFile = try AppIconRenderer.writePNG(for: app.icon, appName: app.name)
         } catch {
-            iconError = "Couldn't create the icon image."
+            iconError = String(localized: "Couldn't create the icon image.")
         }
     }
 
     private func openShortcuts() {
         shortcutsMessage = nil
         openURL(Self.shortcutsURL) { accepted in
-            if !accepted { shortcutsMessage = "Couldn't open Shortcuts. Open it from the Home Screen." }
+            if !accepted {
+                shortcutsMessage = String(localized: "Couldn't open Shortcuts. Open it from the Home Screen.")
+            }
         }
     }
 }

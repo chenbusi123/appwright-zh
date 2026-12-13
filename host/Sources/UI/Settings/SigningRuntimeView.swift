@@ -117,8 +117,7 @@ struct SigningRuntimeView: View {
         } header: {
             Text("Signing")
         } footer: {
-            Text("Run signs your app with the certificate you import. It stays in this device's Keychain and is never shared. "
-                 + "AltStore PAL can't install Appwright: install AltStore Classic from PAL, then Appwright from Classic.")
+            Text("Run signs your app with the certificate you import. It stays in this device's Keychain and is never shared. AltStore PAL can't install Appwright: install AltStore Classic from PAL, then Appwright from Classic.")
         }
     }
 

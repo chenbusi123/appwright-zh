@@ -18,7 +18,7 @@ struct SettingsRow: View {
                 Text(value)
             }
         } label: {
-            Label { Text(title) } icon: { SettingsIconTile(icon: icon) }
+            Label { Text(LocalizedStringKey(title)) } icon: { SettingsIconTile(icon: icon) }
         }
     }
 }
@@ -31,7 +31,7 @@ struct RowStatusView: View {
         HStack(spacing: 6) {
             if status.isBusy { ProgressView() }
             if let symbol = status.symbol { Image(systemName: symbol).accessibilityHidden(true) }
-            Text(status.text)
+            Text(LocalizedStringKey(status.text))
         }
         .foregroundStyle(tint)
         .accessibilityElement(children: .combine)

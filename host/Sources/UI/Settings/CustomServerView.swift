@@ -170,7 +170,8 @@ struct CustomServerView: View {
     @ViewBuilder private func numberRow(_ title: String, _ keyPath: WritableKeyPath<CustomEndpointDraft, String>,
                                         _ field: CustomEndpointDraft.Field, prompt: String, keyboard: UIKeyboardType) -> some View {
         LabeledContent(title) {
-            TextField(title, text: binding(keyPath, field), prompt: Text(prompt))
+            TextField(LocalizedStringKey(title), text: binding(keyPath, field),
+                      prompt: Text(LocalizedStringKey(prompt)))
                 .keyboardType(keyboard)
                 .multilineTextAlignment(trailing)
         }

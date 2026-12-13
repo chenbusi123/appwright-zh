@@ -24,8 +24,7 @@ struct NetworkAccessSheet: View {
                             }
                     }
                 } footer: {
-                    Text("The agent asks before it writes code that connects to a new domain. This is your permission, "
-                         + "not a firewall: nothing blocks the app at run time.")
+                    Text("The agent asks before it writes code that connects to a new domain. This is your permission, not a firewall: nothing blocks the app at run time.")
                 }
             }
             .overlay {

@@ -1,0 +1,14 @@
+"NSCameraUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后使用相机。";
+"NSMicrophoneUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后使用麦克风。";
+"NSPhotoLibraryUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后访问照片图库。";
+"NSPhotoLibraryAddUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后向照片图库添加内容。";
+"NSLocationWhenInUseUsageDescription" = "你在 Appwright 中构建的应用可在打开期间请求使用位置信息。";
+"NSSpeechRecognitionUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后使用语音识别。";
+"NSBluetoothAlwaysUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后通过蓝牙连接附近设备。";
+"NSContactsUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后访问联系人。";
+"NSCalendarsFullAccessUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后读取和修改日历事件。";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后添加日历事件。";
+"NSRemindersFullAccessUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后读取和修改提醒事项。";
+"NSFaceIDUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后使用面容 ID 进行确认。";
+"NSMotionUsageDescription" = "你在 Appwright 中构建的应用可在请求并获得允许后使用设备运动数据。";
+"NSLocalNetworkUsageDescription" = "连接本地网络中的模型服务器；你在 Appwright 中构建的应用也可在获得允许后连接本地设备。";

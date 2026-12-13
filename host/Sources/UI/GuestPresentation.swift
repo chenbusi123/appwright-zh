@@ -278,7 +278,7 @@ struct GuestCapsule: View {
             Button("Stop", systemImage: "stop.fill", role: .destructive, action: onStop)
             Button("Rebuild", systemImage: "arrow.clockwise", action: onRebuild)
             if screenshot.isOffered {
-                Button(GuestCapsuleScreenshot.label, systemImage: "camera", action: screenshot.take)
+                Button(LocalizedStringKey(GuestCapsuleScreenshot.label), systemImage: "camera", action: screenshot.take)
                     .disabled(screenshot.isCapturing)
             }
         }

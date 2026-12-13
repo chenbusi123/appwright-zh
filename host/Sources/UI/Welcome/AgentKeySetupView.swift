@@ -26,7 +26,7 @@ struct AgentKeySetupView: View {
             } header: {
                 Text("Providers")
             } footer: {
-                if !state.showsModelChoice { Text(AgentKeySetupCopy.footer) }
+                if !state.showsModelChoice { Text(LocalizedStringKey(AgentKeySetupCopy.footer)) }
             }
             if state.showsModelChoice {
                 Section {
@@ -34,7 +34,7 @@ struct AgentKeySetupView: View {
                         SettingsRow(icon: .model, title: "Model", value: AgentModelBadge.name(settings.model))
                     }
                 } footer: {
-                    Text(AgentKeySetupCopy.modelFooter)
+                    Text(LocalizedStringKey(AgentKeySetupCopy.modelFooter))
                 }
             }
         }
@@ -77,8 +77,8 @@ private struct AgentProviderRow: View {
         } label: {
             Label {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(choice.title)
-                    Text(choice.detail).font(.subheadline).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(choice.title))
+                    Text(LocalizedStringKey(choice.detail)).font(.subheadline).foregroundStyle(.secondary)
                 }
             } icon: {
                 SettingsIconTile(icon: .provider(choice.provider))
@@ -104,10 +104,10 @@ struct WelcomeStepHeader: View {
                 .font(.system(.largeTitle).weight(.medium))
                 .foregroundStyle(tint)
                 .accessibilityHidden(true)
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text(message)
+            Text(LocalizedStringKey(message))
                 .font(.body)
                 .foregroundStyle(.secondary)
         }
@@ -132,7 +132,8 @@ struct AgentKeyDestinationView: View {
                 .toolbar {
                     if AgentKeySetupState(settings: settings, chatProvider: chatProvider).action == .done {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(WelcomeFlow.AgentStepAction.done.title, action: onDone).fontWeight(.semibold)
+                            Button(LocalizedStringKey(WelcomeFlow.AgentStepAction.done.title), action: onDone)
+                                .fontWeight(.semibold)
                         }
                     }
                 }

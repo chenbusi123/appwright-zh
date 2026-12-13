@@ -64,8 +64,8 @@ private struct TemplateRow: View {
         Button(action: select) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(template.name).font(.body).foregroundStyle(.primary)
-                    Text(template.summary).font(.subheadline).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(template.name)).font(.body).foregroundStyle(.primary)
+                    Text(LocalizedStringKey(template.summary)).font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 8)
                 if isSelected {

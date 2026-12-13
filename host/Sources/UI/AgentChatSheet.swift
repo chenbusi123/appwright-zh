@@ -83,11 +83,12 @@ struct AgentChatSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
         }
-        .confirmationDialog(confirmation?.title ?? "", isPresented: isConfirming, titleVisibility: .visible,
+        .confirmationDialog(LocalizedStringKey(confirmation?.title ?? ""), isPresented: isConfirming,
+                            titleVisibility: .visible,
                             presenting: confirmation) { kind in
-            Button(kind.actionTitle, role: .destructive) { perform(kind) }
+            Button(LocalizedStringKey(kind.actionTitle), role: .destructive) { perform(kind) }
         } message: { kind in
-            Text(kind.message)
+            Text(LocalizedStringKey(kind.message))
         }
         .sheet(isPresented: $isShowingSettings) {
             SettingsStack(settings: env.agentSettings)

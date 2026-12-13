@@ -172,8 +172,8 @@ private struct SDKHeader: View {
                 .frame(width: min(iconSide, 96), height: min(iconSide, 96))
                 .background(SettingsIcon.iosSDK.color.gradient, in: RoundedRectangle(cornerRadius: min(iconSide, 96) * 0.225, style: .continuous))
                 .accessibilityHidden(true)
-            Text(title).font(.title2.bold()).multilineTextAlignment(alignment)
-            Text(message).multilineTextAlignment(alignment).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(title)).font(.title2.bold()).multilineTextAlignment(alignment)
+            Text(LocalizedStringKey(message)).multilineTextAlignment(alignment).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .center)
         .padding(.vertical, 8)
@@ -189,7 +189,7 @@ private struct SDKProgressRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.headline)
+            Text(LocalizedStringKey(title)).font(.headline)
             ProgressView(value: Double(min(completed, max(total, 1))), total: Double(max(total, 1)))
             Text("\(SDKSizes.text(completed)) of \(SDKSizes.text(total))")
                 .font(.subheadline)
