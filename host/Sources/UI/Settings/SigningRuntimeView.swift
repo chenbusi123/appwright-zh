@@ -1,4 +1,5 @@
 import EditRunKit
+import OSLog
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -33,8 +34,8 @@ extension RuntimeServices {
     }
 }
 
-/// A chosen .p12 held only while its password is asked for. The bytes live in view state and are dropped on
-/// success, cancel and dismiss; the file is never copied into the app container.
+/// The password prompt a screenshot scene opens directly. Real picks go through `IncomingP12Router`, whose
+/// presenter waits out the picker's dismissal.
 struct PendingP12: Identifiable {
     let id = UUID()
     let name: String
@@ -49,7 +50,10 @@ struct SigningRuntimeView: View {
     /// Imports the chosen file; returns the failure to show next to the password field, nil on success.
     let onImportFile: (Data, String) async -> String?
 
+    private static let log = Logger(subsystem: "studio.blackpaw.appwright", category: "p12-import")
+
     @Environment(SDKSetupModel.self) private var sdk
+    @Environment(IncomingP12Router.self) private var incomingP12
     @State private var isPickingFile = false
     @State private var pending: PendingP12?
     @State private var promptError: String?
@@ -81,7 +85,7 @@ struct SigningRuntimeView: View {
         .settingsAccessibilityLayout()
         .navigationTitle("Signing & Runtime")
         .navigationBarTitleDisplayMode(.inline)
-        .fileImporter(isPresented: $isPickingFile, allowedContentTypes: [.pkcs12], onCompletion: fileChosen)
+        .fileImporter(isPresented: $isPickingFile, allowedContentTypes: Self.pickableTypes, onCompletion: fileChosen)
         .sheet(item: $pending, onDismiss: { promptError = nil }) { file in
             P12PasswordSheet(fileName: file.name, initialError: promptError) { password in
                 let failure = await onImportFile(file.data, password)
@@ -145,6 +149,10 @@ struct SigningRuntimeView: View {
 
     private static let sdkRowID = "sdk"
 
+    /// A .p12 a signer or browser saved can carry no certificate type, so any file is selectable; a file that isn't a
+    /// PKCS#12 container is refused with the usual message.
+    static let pickableTypes: [UTType] = [.pkcs12, .data]
+
     private var sdkSection: some View {
         Section {
             NavigationLink(value: SettingsDestination.iosSDK) {
@@ -171,16 +179,16 @@ struct SigningRuntimeView: View {
         }
     }
 
-    /// Reads the chosen file under its security scope, capped before it is loaded, then asks for the password.
+    /// Hands the chosen file to the app-wide router: its presenter asks for the password over whatever is on screen,
+    /// after the picker has finished dismissing (a sheet raised from here mid-dismissal is silently dropped).
     private func fileChosen(_ result: Result<URL, Error>) {
-        guard case .success(let url) = result else { return }
-        do {
-            pending = PendingP12(name: url.lastPathComponent, data: try P12FileReader.read(url))
-            fileError = nil
-        } catch let rejection as CertificateImportRejection {
-            fileError = rejection.localizedDescription
-        } catch {
-            fileError = "Couldn't read that file."
+        switch result {
+        case .failure(let error):
+            guard (error as? CocoaError)?.code != .userCancelled else { return }
+            Self.log.error("file picker failed: \(String(describing: error), privacy: .public)")
+            fileError = "Couldn't open the file picker: \(error.localizedDescription)"
+        case .success(let url):
+            Task { await incomingP12.receive(url) }
         }
     }
 }

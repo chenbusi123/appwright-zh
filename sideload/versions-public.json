@@ -1,11 +1,11 @@
 [
   {
     "version": "1.0",
-    "buildVersion": "47",
-    "date": "2026-12-11T01:59:03Z",
-    "localizedDescription": "New app icon.",
-    "downloadURL": "ipa/Appwright-1.0-47.ipa",
-    "size": 62166155,
+    "buildVersion": "50",
+    "date": "2026-12-13T20:56:05Z",
+    "localizedDescription": "Fixes .p12 import on iPad (the password prompt didn't appear after picking the file). Fixes install with signers that rejected ResourceDir/libclang_rt.ios.a.",
+    "downloadURL": "ipa/Appwright-1.0-50.ipa",
+    "size": 62699857,
     "minOSVersion": "17.0"
   }
 ]
