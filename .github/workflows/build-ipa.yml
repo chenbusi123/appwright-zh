@@ -55,15 +55,15 @@ jobs:
           git clone --filter=blob:none --branch swift-6.4.2-RELEASE --single-branch https://github.com/swiftlang/swift-corelibs-libdispatch.git work/src/swift-corelibs-libdispatch
           git init work/src/swift-syntax
           git -C work/src/swift-syntax remote add origin https://github.com/swiftlang/swift-syntax.git
-          git -C work/src/swift-syntax fetch --depth 1 origin 050f1a346
+          git -C work/src/swift-syntax fetch --depth 1 origin 050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf
           git -C work/src/swift-syntax checkout --detach FETCH_HEAD
           git init work/src/cmark
           git -C work/src/cmark remote add origin https://github.com/swiftlang/swift-cmark.git
-          git -C work/src/cmark fetch --depth 1 origin 924936d0
+          git -C work/src/cmark fetch --depth 1 origin 924936d0427cb25a61169739a7660230bffa6ea6
           git -C work/src/cmark checkout --detach FETCH_HEAD
           git init work/src/swift-experimental-string-processing
           git -C work/src/swift-experimental-string-processing remote add origin https://github.com/swiftlang/swift-experimental-string-processing.git
-          git -C work/src/swift-experimental-string-processing fetch --depth 1 origin 7581e7b
+          git -C work/src/swift-experimental-string-processing fetch --depth 1 origin 7581e7b803d2ccc58409e45e1bfde40146cb8e41
           git -C work/src/swift-experimental-string-processing checkout --detach FETCH_HEAD
           git -C work/src/swift apply "$PWD/patches/swift-0001-compiler-swiftsyntax-static-option.patch"
           git -C work/src/llvm-project apply "$PWD/patches/llvm-0001-lld-macho-remove-platform-killswitch.patch"
